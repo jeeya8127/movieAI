@@ -1,0 +1,219 @@
+/* NAVBAR LAYOUT */
+.navbar {
+  display: flex;
+  justify-content: space-between; /* Pushes Left, Center, Right apart */
+  align-items: center;
+  padding: 15px 30px;
+  background-color: #141414; /* Dark Background */
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+
+/* LEFT SIDE */
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 25px; /* Space between Logo and Home */
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: bold;
+  color: #e50914; /* Netflix Red */
+  cursor: pointer;
+}
+
+.nav-home-link {
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.nav-home-link:hover {
+  color: #b3b3b3; /* Grey hover effect */
+}
+
+/* CENTER SEARCH */
+.nav-search {
+  flex: 1; /* Allows search to take available space */
+  display: flex;
+  justify-content: center;
+}
+
+.nav-search input {
+  width: 100%;
+  max-width: 400px;
+  padding: 10px 15px;
+  border-radius: 4px;
+  border: 1px solid #333;
+  background-color: #000;
+  color: white;
+}
+
+/* RIGHT SIDE */
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.user-greeting {
+  color: white;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.logout-btn {
+  background-color: #e50914;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.logout-btn:hover {
+  background-color: #b2070f;
+}
+
+
+
+/* 1. FIX THE GIANT IMAGES (The most important part) */
+.movie-card img {
+  width: 100%;         /* Forces image to fit the card's width */
+  height: auto;        /* Keeps the aspect ratio correct */
+  border-radius: 8px;  /* smooth corners */
+  display: block;      /* Removes extra space below image */
+  transition: transform 0.2s;
+}
+
+/* 2. FIX THE GRID (Forces 5 columns) */
+.movie-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr); /* Exactly 5 columns */
+  gap: 30px;      /* Space between cards */
+  padding: 20px;
+  width: 100%;
+}
+
+/* 3. FIX THE CARD CONTAINER */
+.movie-card {
+  background-color: #222;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.movie-card:hover {
+  transform: scale(1.05); /* Slight zoom on hover */
+  z-index: 10;
+}
+
+.movie-info {
+  padding: 10px;
+  color: white;
+}
+
+.movie-info h3 {
+  font-size: 14px;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis; /* Adds "..." if title is too long */
+}
+
+/* 4. RESPONSIVE (So it doesn't break on phones) */
+@media (max-width: 1024px) {
+  .movie-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .movie-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+
+/* --- LOGIN PAGE STYLES --- */
+.login-container {
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #000;
+  /* Netflix-style background image */
+  background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.8)), url('https://assets.nflxext.com/ffe/siteui/vlv3/f841d4c7-10e1-40af-bcae-07a3f8dc141a/f6d7434e-d6de-4185-a6d4-c77a2d08737b/US-en-20220502-popsignuptwoweeks-perspective_alpha_website_medium.jpg');
+  background-size: cover;
+  background-position: center;
+}
+
+.login-box {
+  background-color: rgba(0, 0, 0, 0.85);
+  padding: 60px;
+  border-radius: 8px;
+  width: 100%;
+  max-width: 450px;
+  display: flex;
+  flex-direction: column;
+  color: white;
+}
+
+.login-box h2 {
+  font-size: 32px;
+  margin-bottom: 28px;
+  font-weight: bold;
+}
+
+.login-box form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.login-box input {
+  padding: 16px;
+  border-radius: 4px;
+  border: 1px solid #333;
+  background-color: #333;
+  color: white;
+  font-size: 16px;
+}
+
+.login-box input::placeholder {
+  color: #8c8c8c;
+}
+
+.login-box button {
+  padding: 16px;
+  background-color: #e50914; /* Netflix Red */
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 24px;
+  transition: background 0.2s;
+}
+
+.login-box button:hover {
+  background-color: #c11119;
+}
+
+.login-box p {
+  margin-top: 16px;
+  color: #737373;
+  font-size: 16px;
+}
+
+.login-box p span {
+  color: white;
+  cursor: pointer;
+}
+.login-box p span:hover {
+  text-decoration: underline;
+}
